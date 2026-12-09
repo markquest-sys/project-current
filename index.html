@@ -70,6 +70,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
 .cb-card--closed{border-top:4px solid var(--cyan)}
 .cb-card--nearing{border-top:4px solid var(--lime)}
 .cb-card--open{border-top:4px solid var(--rule)}
+.cb-card--open-invite{border-style:dashed;border-top:4px solid var(--cyan);background:var(--bg)}
 .cb-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .cb-code{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--muted)}
 .cb-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink)}
@@ -236,6 +237,22 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
       <button type="button" class="btn outline cb-intro-btn" data-intro-target="Lennox">Offer intro</button>
     </div>
   </article>
+
+  <article class="cb-card cb-card--open cb-card--open-invite" data-cb-state="open">
+    <div>
+      <div class="cb-card-head">
+        <span class="cb-code">NODE 06 · UNFEATURED</span>
+        <span class="cb-pill cb-pill--open"><span class="cb-pill-dot" aria-hidden="true"></span>Open Circuit</span>
+      </div>
+      <h3 class="cb-org-name">Your Brand or Org</h3>
+      <div class="cb-reality">Unfeatured connection welcomed</div>
+      <p class="cb-desc">Know a brand, workshop, trade employer, or local organization not named above that should be part of this? Suggest the organization and help make an introduction.</p>
+    </div>
+    <div class="cb-card-foot">
+      <div class="cb-next"><strong>Open nomination</strong>Visitor introduction welcomed</div>
+      <button type="button" class="btn outline cb-intro-btn" data-intro-target="Unfeatured Brand / Organization" data-focus-custom="true">Suggest an org</button>
+    </div>
+  </article>
 </div>
 
 <div class="cb-opencall" id="open-call-002">
@@ -339,6 +356,12 @@ document.querySelectorAll('.cb-intro-btn').forEach(btn=>{
     if(cbOrgSelect){
       const match=[...cbOrgSelect.options].find(o=>o.value===target);
       if(match)cbOrgSelect.value=target;
+    }
+    if(btn.dataset.focusCustom==='true'&&cbCustomOrg){
+      const openCallBox=document.getElementById('open-call-002');
+      if(openCallBox)openCallBox.scrollIntoView({behavior:'smooth'});
+      cbCustomOrg.focus({preventScroll:true});
+      return;
     }
     jumpToIntroForm(target,'');
   });
