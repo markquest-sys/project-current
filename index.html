@@ -1,1270 +1,419 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROJECT :: CURRENT — Santa Clarita Youth Skilled-Work Discovery Pilot</title>
-
-  <!-- Google Fonts: SIGNAL (Anton), INFORMATION (Archivo), HUMAN (Caveat) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    // Configure official PROJECT :: CURRENT brand color & typography tokens
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ground: '#F2EFE8',        // Warm Paper
-            staticInk: '#0E0E0E',     // Near Black
-            currentCyan: '#00A6DE',   // Electric Cyan
-            potentialLime: '#C9F227', // Signal Lime
-            heatOrange: '#F26B1D',    // Solar Orange
-            imaginePink: '#E5187E',   // Future Magenta
-          },
-          fontFamily: {
-            signal: ['Anton', 'Impact', 'sans-serif'],
-            info: ['Archivo', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            human: ['Caveat', 'cursive'],
-          },
-        },
-      },
-    };
-  </script>
-
+<section id="connection-board" class="pc-board" aria-labelledby="pc-board-heading">
   <style>
-    /* =====================================================================
-       1. MOBILE VIEWPORT WIDTH LOCK & ZERO HORIZONTAL OVERFLOW
-       ===================================================================== */
-    *,
-    *::before,
-    *::after {
+    .pc-board,
+    .pc-board *,
+    .pc-board *::before,
+    .pc-board *::after {
       box-sizing: border-box;
-      max-width: 100%;
     }
 
-    html {
+    .pc-board {
+      --ground: #F2EFE8;
+      --static: #0E0E0E;
+      --current: #00A6DE;
+      --potential: #C9F227;
+      --heat: #F26B1D;
+      --imagination: #E5187E;
+      --ink: #0E0E0E;
+      --muted: #3A3A3A;
+      --line: rgba(14, 14, 14, 0.18);
+      --surface: #FFFFFF;
+
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
-      scroll-behavior: smooth;
-      background-color: #F2EFE8;
-      color: #0E0E0E;
+      background: var(--ground);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+      font-family: "Archivo", system-ui, -apple-system, sans-serif;
     }
 
-    body {
+    .pc-board__inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .pc-board__eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 0.5rem;
+    }
+
+    .pc-board__title {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .pc-board__note {
+      font-family: "Caveat", cursive;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.25;
+      margin: 0 0 1rem;
+    }
+
+    .pc-board__lead {
+      max-width: 68ch;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 2rem;
+    }
+
+    /* Uniform single-plane strip for all 5 Current Line stages */
+    .pc-line-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--static);
+      background: var(--surface);
+      margin-bottom: 2rem;
+    }
+
+    .pc-line-stage {
+      padding: 0.85rem 0.75rem;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .pc-line-stage:last-child {
+      border-right: none;
+    }
+
+    .pc-line-stage__num {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.15rem;
+      line-height: 1;
+      display: block;
+    }
+
+    .pc-line-stage__name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    /* Uniform grid for every featured organization card */
+    .pc-org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pc-org-card {
+      background: var(--surface);
+      border: 1px solid var(--static);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .pc-org-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.55rem;
+      border: 1px solid var(--static);
+    }
+
+    .pc-badge--closed {
+      background: var(--current);
+      color: var(--static);
+    }
+
+    .pc-badge--potential {
+      background: var(--potential);
+      color: var(--static);
+    }
+
+    .pc-badge--open {
+      background: var(--ground);
+      color: var(--static);
+    }
+
+    .pc-org-card__name {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.05;
+      text-transform: uppercase;
       margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
-      background-color: #F2EFE8;
-      color: #0E0E0E;
-      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
     }
 
-    section,
-    header,
-    footer,
-    nav,
-    main,
-    aside,
-    div {
-      max-width: 100%;
+    .pc-org-card__status-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0;
     }
 
-    #viewport-frame {
-      width: 100%;
-      max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
-      overflow-x: clip;
-      transition: max-width 200ms ease, box-shadow 200ms ease;
+    .pc-org-card__desc {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
     }
 
-    #viewport-frame.is-mobile-locked {
-      max-width: 390px;
-      border-left: 2px solid #0E0E0E;
-      border-right: 2px solid #0E0E0E;
-      box-shadow: 0 24px 60px -18px rgba(14, 14, 14, 0.28);
+    /* Open Call / 002 intake */
+    .pc-opencall {
+      background: var(--surface);
+      border: 1px solid var(--static);
+      padding: clamp(1.25rem, 3vw, 2rem);
     }
 
-    /* =====================================================================
-       2. TYPOGRAPHIC VOICES & FIELD GRID
-       ===================================================================== */
-    .font-signal {
-      font-family: 'Anton', Impact, sans-serif;
-      letter-spacing: 0.02em;
+    .pc-opencall__title {
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .pc-opencall__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .pc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .pc-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .pc-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    .font-info {
-      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    .pc-field input,
+    .pc-field select,
+    .pc-field textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--static);
+      background: var(--ground);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
     }
 
-    .font-human {
-      font-family: 'Caveat', cursive;
+    .pc-submit {
+      background: var(--static);
+      color: var(--ground);
+      border: 1px solid var(--static);
+      padding: 0.8rem 1.35rem;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    .field-grid {
-      background-image:
-        linear-gradient(to right, rgba(14, 14, 14, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 14, 14, 0.045) 1px, transparent 1px);
-      background-size: 28px 28px;
+    .pc-submit:hover {
+      background: var(--current);
+      color: var(--static);
     }
 
-    /* =====================================================================
-       3. THE CURRENT LINE ANIMATIONS & DRAWER TRANSITIONS
-       ===================================================================== */
-    @keyframes currentFlow {
-      0% {
-        stroke-dashoffset: 160;
+    .pc-disclosure {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .pc-line-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      100% {
-        stroke-dashoffset: 0;
+      .pc-opencall__grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    @keyframes currentNodePulse {
-      0%, 100% {
-        opacity: 0.6;
+    @media (max-width: 480px) {
+      .pc-line-strip {
+        grid-template-columns: 1fr;
       }
-      50% {
-        opacity: 1;
+      .pc-line-stage {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
       }
-    }
-
-    .current-line-dash {
-      stroke-dasharray: 10 6;
-      animation: currentFlow 6s linear infinite;
-    }
-
-    .current-pulse {
-      animation: currentNodePulse 2.4s ease-in-out infinite;
-    }
-
-    #intro-drawer[data-open="false"] {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #intro-drawer[data-open="true"] {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #intro-drawer-card {
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #intro-drawer[data-open="false"] #intro-drawer-card {
-      transform: translateX(100%);
-    }
-
-    #intro-drawer[data-open="true"] #intro-drawer-card {
-      transform: translateX(0);
-    }
-
-    .safe-wrap {
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      .pc-line-stage:last-child {
+        border-bottom: none;
+      }
     }
   </style>
-</head>
-<body class="bg-ground text-staticInk font-info selection:bg-potentialLime selection:text-staticInk">
 
-  <!-- =====================================================================
-       TOP SYSTEM & VIEWPORT BAR
-       ===================================================================== -->
-  <div class="w-full bg-staticInk text-ground border-b border-white/15 px-3 py-2 sm:px-6 sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-currentCyan shrink-0" aria-hidden="true"></span>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-ground truncate">
-          PROJECT :: CURRENT
-        </span>
-        <span class="hidden sm:inline-block text-[11px] text-ground/70">
-          STATIC → CURRENT · SANTA CLARITA PILOT (JULY 2027)
-        </span>
+  <div class="pc-board__inner">
+    <p class="pc-board__eyebrow">04 / THE CONNECTION BOARD™ · STATIC → CURRENT</p>
+    <h2 id="pc-board-heading" class="pc-board__title">THE CONNECTION BOARD™</h2>
+    <p class="pc-board__note">Good things happen when we connect.</p>
+    <p class="pc-board__lead">
+      Evidence over aspiration: every card reflects where a relationship actually stands today—from confirmed commitment to direct dialogue or open introductions.
+    </p>
+
+    <!-- All 5 Current Line stages on a single uniform plane, number above title -->
+    <div class="pc-line-strip" role="list" aria-label="The Current Line stages">
+      <div class="pc-line-stage" role="listitem">
+        <span class="pc-line-stage__num">01</span>
+        <span class="pc-line-stage__name">Potential</span>
       </div>
-
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <button
-          id="btn-lock-mobile"
-          type="button"
-          onclick="setViewportLock('mobile')"
-          aria-pressed="false"
-          class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider border border-white/25 bg-white/5 text-ground hover:bg-white/15 transition-colors cursor-pointer"
-        >
-          Mobile (390px)
-        </button>
-        <button
-          id="btn-lock-fluid"
-          type="button"
-          onclick="setViewportLock('fluid')"
-          aria-pressed="true"
-          class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider border border-currentCyan bg-currentCyan text-staticInk transition-colors cursor-pointer"
-        >
-          Fluid Width
-        </button>
-        <button
-          id="btn-toggle-inspector"
-          type="button"
-          onclick="toggleBrandInspector()"
-          aria-expanded="false"
-          aria-controls="brand-system-drawer"
-          class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider border border-potentialLime text-potentialLime hover:bg-potentialLime hover:text-staticInk transition-colors cursor-pointer"
-        >
-          Brand System
-        </button>
+      <div class="pc-line-stage" role="listitem">
+        <span class="pc-line-stage__num">02</span>
+        <span class="pc-line-stage__name">Experience</span>
+      </div>
+      <div class="pc-line-stage" role="listitem">
+        <span class="pc-line-stage__num">03</span>
+        <span class="pc-line-stage__name">Discovery</span>
+      </div>
+      <div class="pc-line-stage" role="listitem">
+        <span class="pc-line-stage__num">04</span>
+        <span class="pc-line-stage__name">Capability</span>
+      </div>
+      <div class="pc-line-stage" role="listitem">
+        <span class="pc-line-stage__num">05</span>
+        <span class="pc-line-stage__name">Pathway</span>
       </div>
     </div>
 
-    <!-- Collapsible Brand Identity System Drawer -->
-    <div id="brand-system-drawer" class="hidden max-w-5xl mx-auto mt-2.5 pt-3 border-t border-white/15 text-xs">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-2">
-        <!-- 01 / Color as States -->
-        <div class="border border-white/15 bg-white/5 p-3">
-          <div class="text-[10px] font-bold uppercase tracking-widest text-potentialLime mb-2">
-            01 / COLOR AS STATES
-          </div>
-          <ul class="space-y-1.5 text-[11px]">
-            <li class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2"><span class="w-3 h-3 border border-white/30 bg-ground inline-block"></span>GROUND · Warm Paper</span>
-              <span class="font-semibold text-ground/80">#F2EFE8</span>
-            </li>
-            <li class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2"><span class="w-3 h-3 border border-white/30 bg-staticInk inline-block"></span>STATIC · Near Black</span>
-              <span class="font-semibold text-ground/80">#0E0E0E</span>
-            </li>
-            <li class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2"><span class="w-3 h-3 bg-currentCyan inline-block"></span>CURRENT · Electric Cyan</span>
-              <span class="font-semibold text-currentCyan">#00A6DE</span>
-            </li>
-            <li class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2"><span class="w-3 h-3 bg-potentialLime inline-block"></span>POTENTIAL · Signal Lime</span>
-              <span class="font-semibold text-potentialLime">#C9F227</span>
-            </li>
-            <li class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2"><span class="w-3 h-3 bg-heatOrange inline-block"></span>HEAT · Solar Orange</span>
-              <span class="font-semibold text-heatOrange">#F26B1D</span>
-            </li>
-            <li class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2"><span class="w-3 h-3 bg-imaginePink inline-block"></span>IMAGINATION · Future Magenta</span>
-              <span class="font-semibold text-imaginePink">#E5187E</span>
-            </li>
-          </ul>
+    <!-- All featured organizations on a uniform card plane -->
+    <div class="pc-org-grid">
+      <article class="pc-org-card">
+        <div class="pc-org-card__meta">
+          <span class="pc-badge pc-badge--closed">CURRENT / CIRCUIT CLOSED</span>
         </div>
+        <h3 class="pc-org-card__name">Wm. S. Hart School District</h3>
+        <p class="pc-org-card__status-label">Commitment confirmed</p>
+        <p class="pc-org-card__desc">
+          Solid commitment established to participate; moving from agreement into coordinated pilot action.
+        </p>
+      </article>
 
-        <!-- 02 / Three Typographic Voices -->
-        <div class="border border-white/15 bg-white/5 p-3">
-          <div class="text-[10px] font-bold uppercase tracking-widest text-currentCyan mb-2">
-            02 / THREE TYPOGRAPHIC VOICES
-          </div>
-          <div class="space-y-2">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-ground/60">SIGNAL · ANTON</span>
-              <div class="font-signal text-base tracking-wide text-white">MORE EXPERIENCE. LESS STATIC.</div>
-            </div>
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-ground/60">INFORMATION · ARCHIVO</span>
-              <div class="font-info text-xs text-ground/90">Santa Clarita Pilot · July 2027 · $25k Founding Floor</div>
-            </div>
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-ground/60">HUMAN · CAVEAT</span>
-              <div class="font-human text-lg text-potentialLime">Find your current. See what moves you.</div>
-            </div>
-          </div>
+      <article class="pc-org-card">
+        <div class="pc-org-card__meta">
+          <span class="pc-badge pc-badge--potential">POTENTIAL / NEARING CONNECTION</span>
         </div>
+        <h3 class="pc-org-card__name">Clark Construction</h3>
+        <p class="pc-org-card__status-label">Verbal intent expressed — no intro needed</p>
+        <p class="pc-org-card__desc">
+          Direct relationship established with verbal intent expressed. More updates coming as engagement progresses.
+        </p>
+      </article>
 
-        <!-- 03 / Viewport & Overflow Status -->
-        <div class="border border-white/15 bg-white/5 p-3 flex flex-col justify-between">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-heatOrange mb-2">
-              03 / VIEWPORT CONTAINMENT
-            </div>
-            <p class="text-[11px] text-ground/85 leading-relaxed">
-              Fixed mobile width containment is active (<code class="text-potentialLime">overflow-x: clip</code>) so horizontal overflow stays at 0px.
-            </p>
-          </div>
-          <div class="mt-2 pt-2 border-t border-white/10 text-[11px] font-semibold text-currentCyan">
-            Width: <span id="telemetry-width">Checking...</span> · Overflow: <span id="telemetry-overflow">0px</span>
-          </div>
+      <article class="pc-org-card">
+        <div class="pc-org-card__meta">
+          <span class="pc-badge pc-badge--potential">POTENTIAL / NEARING CONNECTION</span>
         </div>
-      </div>
+        <h3 class="pc-org-card__name">Edward Charles Foundation</h3>
+        <p class="pc-org-card__status-label">Direct dialogue — open to additional fiscal sponsors</p>
+        <p class="pc-org-card__desc">
+          Active direct dialogue underway; no intro needed for ECF itself, while remaining open to working with other fiscal sponsors.
+        </p>
+      </article>
+
+      <article class="pc-org-card">
+        <div class="pc-org-card__meta">
+          <span class="pc-badge pc-badge--open">STATIC / OPEN CIRCUIT</span>
+        </div>
+        <h3 class="pc-org-card__name">Carhartt</h3>
+        <p class="pc-org-card__status-label">Introduction sought</p>
+        <p class="pc-org-card__desc">
+          Open circuit where we welcome warm introductions and regional or program connections.
+        </p>
+      </article>
+
+      <article class="pc-org-card">
+        <div class="pc-org-card__meta">
+          <span class="pc-badge pc-badge--open">STATIC / OPEN CIRCUIT</span>
+        </div>
+        <h3 class="pc-org-card__name">Lennox</h3>
+        <p class="pc-org-card__status-label">Introduction sought</p>
+        <p class="pc-org-card__desc">
+          Open circuit where we welcome warm introductions and regional skilled-trades or outreach contacts.
+        </p>
+      </article>
     </div>
-  </div>
 
-  <!-- =====================================================================
-       MAIN CONTAINER (#viewport-frame)
-       ===================================================================== -->
-  <div id="viewport-frame" class="bg-ground min-h-screen w-full overflow-x-clip">
+    <!-- Open Call / 002 including unfeatured brands/organizations -->
+    <div class="pc-opencall">
+      <p class="pc-board__eyebrow">AN OPEN CALL / 002</p>
+      <h3 class="pc-opencall__title">YOU MIGHT BE THE MISSING CONNECTION.</h3>
+      <p class="pc-org-card__desc">
+        Know someone at Carhartt, Lennox, or a brand/organization not featured on the board? Help close the circuit.
+      </p>
 
-    <!-- Header & Primary Navigation -->
-    <header class="w-full border-b border-staticInk bg-ground px-4 py-4 sm:px-8">
-      <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <a href="#" class="font-signal text-xl sm:text-2xl text-staticInk tracking-wide">
-              PROJECT :: CURRENT
-            </a>
-            <span class="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 border border-staticInk bg-white text-staticInk">
-              projectcurrent.org
-            </span>
-          </div>
-          <p class="mt-1 text-xs text-staticInk/80 safe-wrap">
-            Youth Skilled-Work Discovery Pilot · Santa Clarita, CA · Planned July 2027 · $25,000 Founding Floor
-          </p>
+      <form class="pc-opencall__grid" onsubmit="event.preventDefault(); this.querySelector('[data-pc-status]').textContent = 'Introduction note prepared locally—connect your form endpoint or email to collect submissions.';">
+        <div class="pc-field">
+          <label for="pc-target-org">Target or Unfeatured Brand / Org</label>
+          <select id="pc-target-org" name="target_org">
+            <option value="Carhartt">Carhartt (Open Circuit — Intro Sought)</option>
+            <option value="Lennox">Lennox (Open Circuit — Intro Sought)</option>
+            <option value="Other Fiscal Sponsor">Other Fiscal Sponsor (Open Option)</option>
+            <option value="Unfeatured Organization" selected>Unfeatured Brand / Organization</option>
+          </select>
         </div>
 
-        <nav aria-label="Primary navigation" class="flex items-center gap-2 flex-wrap">
-          <a
-            href="#connection-board"
-            class="px-3 py-2 text-xs font-semibold uppercase tracking-wider border border-staticInk bg-white text-staticInk hover:bg-staticInk hover:text-ground transition-colors"
-          >
-            Connection Board™
-          </a>
-          <a
-            href="#open-call-002"
-            class="px-3 py-2 text-xs font-semibold uppercase tracking-wider border border-staticInk bg-white text-staticInk hover:bg-potentialLime hover:text-staticInk transition-colors"
-          >
-            Open Call / 002
-          </a>
-          <a
-            href="https://buy.stripe.com/00w8wQdd91xlfyJgmYgw001"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider border border-staticInk bg-currentCyan text-staticInk hover:bg-staticInk hover:text-currentCyan transition-colors"
-          >
-            Contribute ($100+)
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- =====================================================================
-         HERO & THE CURRENT LINE (5 STAGES ON A SINGLE UNIFORM PLANE)
-         ===================================================================== -->
-    <section class="w-full field-grid border-b border-staticInk px-4 py-10 sm:px-8 sm:py-14 overflow-x-clip">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 bg-staticInk text-ground">
-            02 / THE FORMATION OF RELATIONSHIPS · EVIDENCE OVER ASPIRATION
-          </span>
-          <span class="font-human text-xl sm:text-2xl text-staticInk">
-            Potential + Connection = Current
-          </span>
+        <div class="pc-field">
+          <label for="pc-custom-org">Unfeatured Brand or Organization Name</label>
+          <input id="pc-custom-org" name="custom_org" type="text" placeholder="Enter brand or organization not featured above" />
         </div>
 
-        <h1 class="font-signal text-4xl sm:text-6xl md:text-7xl text-staticInk leading-[0.98] safe-wrap">
-          STATIC → CURRENT
-        </h1>
-
-        <p class="mt-4 text-base sm:text-xl font-medium text-staticInk max-w-3xl leading-snug safe-wrap">
-          A youth skilled-work discovery pilot in Santa Clarita, CA (July 2027) built on documented action rather than
-          inflated claims—making the real state of organizational relationships visible.
-        </p>
-
-        <p class="mt-3 text-sm text-staticInk/80 max-w-3xl leading-relaxed safe-wrap">
-          Hands over headshots. Doing over posing. Attention over performance. An organization’s visual prominence should
-          never exceed the reality of its relationship.
-        </p>
-
-        <!-- THE CURRENT LINE -->
-        <div class="mt-8 border border-staticInk bg-white p-4 sm:p-5 overflow-x-clip">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-staticInk/70">
-              THE CURRENT LINE · MOVEMENT FROM POTENTIAL TO POSSIBILITY
-            </span>
-            <span class="font-human text-lg text-currentCyan">
-              Find your current. See what moves you.
-            </span>
-          </div>
-
-          <svg class="w-full h-9 sm:h-10 overflow-visible" viewBox="0 0 800 40" fill="none" role="img" aria-label="The Current Line pathway">
-            <line x1="20" y1="20" x2="780" y2="20" stroke="#0E0E0E" stroke-width="1.5" stroke-opacity="0.25" />
-            <line x1="20" y1="20" x2="780" y2="20" stroke="#00A6DE" stroke-width="2.5" class="current-line-dash" />
-            <circle cx="20" cy="20" r="6" fill="#C9F227" stroke="#0E0E0E" stroke-width="1.5" />
-            <circle cx="210" cy="20" r="5" fill="#00A6DE" stroke="#0E0E0E" stroke-width="1.5" />
-            <circle cx="400" cy="20" r="5" fill="#F26B1D" stroke="#0E0E0E" stroke-width="1.5" />
-            <circle cx="590" cy="20" r="5" fill="#E5187E" stroke="#0E0E0E" stroke-width="1.5" />
-            <circle cx="780" cy="20" r="6" fill="#00A6DE" stroke="#0E0E0E" stroke-width="1.5" class="current-pulse" />
-          </svg>
-
-          <!-- All 5 stages on a single uniform plane with number stacked directly above title -->
-          <div class="mt-3 grid grid-cols-1 sm:grid-cols-5 gap-2 items-stretch">
-            <div class="h-full flex flex-col items-center justify-center border border-staticInk/25 bg-ground/60 px-2 py-2.5 text-center">
-              <span class="block text-[10px] font-bold uppercase tracking-widest text-staticInk/70 leading-none">01</span>
-              <span class="mt-1.5 block text-[11px] font-bold uppercase tracking-widest text-staticInk leading-tight">POTENTIAL</span>
-            </div>
-            <div class="h-full flex flex-col items-center justify-center border border-staticInk/25 bg-ground/60 px-2 py-2.5 text-center">
-              <span class="block text-[10px] font-bold uppercase tracking-widest text-currentCyan leading-none">02</span>
-              <span class="mt-1.5 block text-[11px] font-bold uppercase tracking-widest text-currentCyan leading-tight">EXPERIENCE</span>
-            </div>
-            <div class="h-full flex flex-col items-center justify-center border border-staticInk/25 bg-ground/60 px-2 py-2.5 text-center">
-              <span class="block text-[10px] font-bold uppercase tracking-widest text-heatOrange leading-none">03</span>
-              <span class="mt-1.5 block text-[11px] font-bold uppercase tracking-widest text-heatOrange leading-tight">DISCOVERY</span>
-            </div>
-            <div class="h-full flex flex-col items-center justify-center border border-staticInk/25 bg-ground/60 px-2 py-2.5 text-center">
-              <span class="block text-[10px] font-bold uppercase tracking-widest text-imaginePink leading-none">04</span>
-              <span class="mt-1.5 block text-[11px] font-bold uppercase tracking-widest text-imaginePink leading-tight">CAPABILITY</span>
-            </div>
-            <div class="h-full flex flex-col items-center justify-center border border-staticInk/25 bg-ground/60 px-2 py-2.5 text-center">
-              <span class="block text-[10px] font-bold uppercase tracking-widest text-currentCyan leading-none">05</span>
-              <span class="mt-1.5 block text-[11px] font-bold uppercase tracking-widest text-currentCyan leading-tight">PATHWAY</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         THE CONNECTION BOARD™ — GRANULAR RELATIONSHIP STATES
-         ===================================================================== -->
-    <section id="connection-board" class="w-full border-b border-staticInk bg-ground px-4 py-10 sm:px-8 sm:py-14 overflow-x-clip">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-currentCyan">
-              THE CONNECTION BOARD™ · BRAND STATE APPLICATION
-            </span>
-            <h2 class="mt-1 font-signal text-3xl sm:text-5xl text-staticInk leading-none safe-wrap">
-              BUILT THROUGH CONNECTION.
-            </h2>
-            <p class="mt-3 text-sm text-staticInk/85 max-w-2xl leading-relaxed safe-wrap">
-              Each organization reflects its actual relationship state using our brand system—<strong>STATIC</strong> (open
-              circuit / introduction sought), <strong>POTENTIAL</strong> (nearing connection / verbal intent expressed), and
-              <strong>CURRENT</strong> (circuit closed / commitment confirmed). Select any organization to inspect its circuit.
-            </p>
-          </div>
-
-          <!-- Filter Buttons -->
-          <div id="state-filter-bar" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter organizations by state">
-            <button
-              type="button"
-              data-filter="ALL"
-              onclick="setStateFilter('ALL')"
-              class="filter-btn px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-staticInk bg-staticInk text-ground cursor-pointer"
-            >
-              All (<span id="count-all">05</span>)
-            </button>
-            <button
-              type="button"
-              data-filter="STATIC"
-              onclick="setStateFilter('STATIC')"
-              class="filter-btn px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-staticInk bg-white text-staticInk hover:bg-staticInk hover:text-ground cursor-pointer"
-            >
-              Static (<span id="count-static">03</span>)
-            </button>
-            <button
-              type="button"
-              data-filter="POTENTIAL"
-              onclick="setStateFilter('POTENTIAL')"
-              class="filter-btn px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-staticInk bg-white text-staticInk hover:bg-potentialLime cursor-pointer"
-            >
-              Potential (<span id="count-potential">01</span>)
-            </button>
-            <button
-              type="button"
-              data-filter="CURRENT"
-              onclick="setStateFilter('CURRENT')"
-              class="filter-btn px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-staticInk bg-white text-staticInk hover:bg-currentCyan cursor-pointer"
-            >
-              Current (<span id="count-current">01</span>)
-            </button>
-          </div>
+        <div class="pc-field pc-field--full">
+          <label for="pc-intro-note">Your Connection &amp; Introduction Note</label>
+          <textarea id="pc-intro-note" name="intro_note" rows="3" placeholder="Share who you know, how you're connected, or how we can coordinate a warm introduction..."></textarea>
         </div>
 
-        <!-- Three State Summary Columns -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-8">
-          <button
-            type="button"
-            onclick="setStateFilter('STATIC')"
-            class="text-left border border-staticInk bg-white p-4 hover:bg-ground transition-colors cursor-pointer"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-staticInk">
-                STATIC / OPEN CIRCUIT
-              </span>
-              <span class="w-3 h-3 rounded-full border-2 border-staticInk bg-ground inline-block"></span>
-            </div>
-            <div class="mt-2 font-signal text-2xl sm:text-3xl text-staticInk">
-              INTRODUCTION SOUGHT
-            </div>
-            <p class="mt-1 text-xs text-staticInk/75">
-              Carhartt · Lennox · Edward Charles Foundation
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onclick="setStateFilter('POTENTIAL')"
-            class="text-left border border-staticInk bg-white p-4 hover:bg-potentialLime/20 transition-colors cursor-pointer"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-staticInk">
-                POTENTIAL / NEARING CONNECTION
-              </span>
-              <span class="w-3 h-3 rounded-full border border-staticInk bg-potentialLime inline-block"></span>
-            </div>
-            <div class="mt-2 font-signal text-2xl sm:text-3xl text-staticInk">
-              VERBAL INTENT EXPRESSED
-            </div>
-            <p class="mt-1 text-xs text-staticInk/75">
-              Clark Construction
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onclick="setStateFilter('CURRENT')"
-            class="text-left border border-staticInk bg-white p-4 hover:bg-currentCyan/15 transition-colors cursor-pointer"
-          >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-currentCyan">
-                CURRENT / CIRCUIT CLOSED
-              </span>
-              <span class="w-3 h-3 rounded-full border border-staticInk bg-currentCyan inline-block"></span>
-            </div>
-            <div class="mt-2 font-signal text-2xl sm:text-3xl text-staticInk">
-              COMMITMENT CONFIRMED
-            </div>
-            <p class="mt-1 text-xs text-staticInk/75">
-              Wm. S. Hart School District
-            </p>
-          </button>
+        <div class="pc-field pc-field--full">
+          <button type="submit" class="pc-submit">SEND CONNECTION INTRODUCTION</button>
+          <p data-pc-status class="pc-disclosure" role="status" aria-live="polite"></p>
         </div>
+      </form>
 
-        <!-- Organization Cards & Inspector -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div id="org-cards-grid" class="lg:col-span-7 space-y-3" role="listbox" aria-label="Featured organizations"></div>
-
-          <aside
-            id="org-inspector"
-            aria-live="polite"
-            class="lg:col-span-5 border border-staticInk bg-white p-5 sm:p-6"
-          >
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-staticInk/20">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-staticInk/70">
-                CIRCUIT READOUT
-              </span>
-              <span id="inspector-state-pill" class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 border border-staticInk"></span>
-            </div>
-
-            <h3 id="inspector-title" class="mt-4 font-signal text-2xl sm:text-3xl text-staticInk leading-tight safe-wrap"></h3>
-            <p id="inspector-substate" class="mt-1 text-xs font-bold uppercase tracking-wider text-currentCyan safe-wrap"></p>
-
-            <div class="mt-4 border border-staticInk/20 bg-ground p-3">
-              <svg id="inspector-svg" class="w-full h-12" viewBox="0 0 340 48" fill="none" role="img" aria-label="Organization circuit diagram"></svg>
-            </div>
-
-            <p id="inspector-summary" class="mt-4 text-sm text-staticInk/90 leading-relaxed safe-wrap"></p>
-
-            <div class="mt-4 border-l-2 border-staticInk pl-3 py-1 bg-ground/60">
-              <div class="text-[10px] font-bold uppercase tracking-widest text-staticInk/70">
-                CURRENT REALITY &amp; NEXT STEP
-              </div>
-              <p id="inspector-next" class="mt-1 text-xs sm:text-sm font-medium text-staticInk safe-wrap"></p>
-            </div>
-
-            <div id="inspector-action-area" class="mt-5"></div>
-
-            <p class="mt-4 pt-3 border-t border-staticInk/15 text-[11px] text-staticInk/70 leading-relaxed safe-wrap">
-              Relationship states reflect current information, not necessarily sponsorship, financial commitment, or endorsement. Public attribution is confirmed individually.
-            </p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         AN OPEN CALL / 002 — FEATURED & UNFEATURED ORGANIZATIONS
-         ===================================================================== -->
-    <section id="open-call-002" class="w-full border-b border-staticInk bg-white px-4 py-10 sm:px-8 sm:py-14 overflow-x-clip">
-      <div class="max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-6">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 bg-potentialLime text-staticInk border border-staticInk">
-              AN OPEN CALL / 002
-            </span>
-            <h2 class="mt-3 font-signal text-3xl sm:text-5xl text-staticInk leading-[1.02] safe-wrap">
-              YOU MIGHT BE THE MISSING CONNECTION.
-            </h2>
-            <p class="mt-4 text-sm sm:text-base text-staticInk/90 leading-relaxed safe-wrap">
-              Know someone who could help bring skilled-work discovery to the next generation? Sometimes the most
-              consequential contribution is simply an introduction.
-            </p>
-            <p class="mt-3 text-sm text-staticInk/80 leading-relaxed safe-wrap">
-              Connect us with open-circuit organizations like <strong>Carhartt</strong> or <strong>Lennox</strong>, share a
-              lead for an additional <strong>fiscal sponsor</strong> alongside our dialogue with Edward Charles Foundation,
-              or nominate a <strong>brand or organization not yet featured</strong> on the board.
-            </p>
-            <p class="mt-4 font-human text-2xl text-staticInk">
-              Help close the circuit.
-            </p>
-          </div>
-
-          <div class="lg:col-span-6 border border-staticInk bg-ground p-5 sm:p-6">
-            <form id="open-call-form" onsubmit="handleOpenCallSubmit(event)" class="space-y-4">
-              <div>
-                <label for="open-call-target" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1.5">
-                  Organization / Pathway
-                </label>
-                <select
-                  id="open-call-target"
-                  name="target"
-                  onchange="toggleUnfeaturedField()"
-                  class="w-full border border-staticInk bg-white px-3 py-2.5 text-sm text-staticInk focus:outline-none focus:ring-2 focus:ring-currentCyan"
-                >
-                  <option value="Carhartt (STATIC — Connection Sought)">Carhartt — Connection Sought</option>
-                  <option value="Lennox (STATIC — Connection Sought)">Lennox — Connection Sought</option>
-                  <option value="Additional Fiscal Sponsor Option">Additional Fiscal Sponsor Option</option>
-                  <option value="UNFEATURED" selected>Other Brand / Organization (Not Featured)</option>
-                </select>
-              </div>
-
-              <div id="unfeatured-org-wrapper">
-                <label for="unfeatured-org-name" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1.5">
-                  Unfeatured Brand or Organization Name *
-                </label>
-                <input
-                  id="unfeatured-org-name"
-                  name="unfeaturedOrg"
-                  type="text"
-                  required
-                  placeholder="e.g., Santa Clarita Trade Collective or Regional Employer"
-                  class="w-full border border-staticInk bg-white px-3 py-2.5 text-sm text-staticInk focus:outline-none focus:ring-2 focus:ring-currentCyan"
-                />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="intro-sender-name" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1.5">
-                    Your Name *
-                  </label>
-                  <input
-                    id="intro-sender-name"
-                    name="senderName"
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    class="w-full border border-staticInk bg-white px-3 py-2.5 text-sm text-staticInk focus:outline-none focus:ring-2 focus:ring-currentCyan"
-                  />
-                </div>
-                <div>
-                  <label for="intro-sender-email" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1.5">
-                    Your Email *
-                  </label>
-                  <input
-                    id="intro-sender-email"
-                    name="senderEmail"
-                    type="email"
-                    required
-                    placeholder="you@domain.org"
-                    class="w-full border border-staticInk bg-white px-3 py-2.5 text-sm text-staticInk focus:outline-none focus:ring-2 focus:ring-currentCyan"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="intro-contact-role" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1.5">
-                  Contact / Role You Can Introduce
-                </label>
-                <input
-                  id="intro-contact-role"
-                  name="contactRole"
-                  type="text"
-                  placeholder="e.g., Regional community lead, program director, or executive"
-                  class="w-full border border-staticInk bg-white px-3 py-2.5 text-sm text-staticInk focus:outline-none focus:ring-2 focus:ring-currentCyan"
-                />
-              </div>
-
-              <div>
-                <label for="intro-context" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1.5">
-                  How You Know Them &amp; Why They Fit *
-                </label>
-                <textarea
-                  id="intro-context"
-                  name="context"
-                  rows="3"
-                  required
-                  placeholder="Share your relationship and how they connect with skilled-work discovery in Santa Clarita..."
-                  class="w-full border border-staticInk bg-white px-3 py-2.5 text-sm text-staticInk focus:outline-none focus:ring-2 focus:ring-currentCyan"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                class="w-full py-3 px-4 border border-staticInk bg-staticInk text-ground hover:bg-currentCyan hover:text-staticInk text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer"
-              >
-                Submit Connection Introduction
-              </button>
-
-              <div
-                id="open-call-status"
-                role="status"
-                aria-live="polite"
-                class="hidden border border-staticInk bg-potentialLime/35 p-3.5 text-xs sm:text-sm text-staticInk safe-wrap"
-              ></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         LIVE STRIPE CONTRIBUTION & LLC DISCLOSURE SECTION
-         ===================================================================== -->
-    <section id="contribute" class="w-full bg-staticInk text-ground px-4 py-10 sm:px-8 sm:py-14 overflow-x-clip">
-      <div class="max-w-5xl mx-auto">
-        <div class="border border-white/25 bg-white/5 p-6 sm:p-10">
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div class="max-w-2xl">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-currentCyan text-staticInk">
-                EARLY PILOT PLANNING · $25,000 FOUNDING FLOOR
-              </span>
-              <h2 class="mt-3 font-signal text-3xl sm:text-5xl text-white leading-none safe-wrap">
-                BACK EARLY PILOT READINESS.
-              </h2>
-              <p class="mt-4 text-sm text-ground/90 leading-relaxed safe-wrap">
-                Support early planning, safety and readiness preparation, and practitioner coordination for our July 2027
-                youth skilled-work discovery pilot in Santa Clarita, CA. Start with the $100 suggested contribution or
-                choose any custom amount.
-              </p>
-              <p class="mt-3 text-xs font-medium text-potentialLime leading-relaxed safe-wrap">
-                Disclosure: Contributions go to a California LLC without 501(c)(3) status and are not tax-deductible.
-              </p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <a
-                href="https://buy.stripe.com/00w8wQdd91xlfyJgmYgw001"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-5 py-3.5 bg-currentCyan text-staticInk hover:bg-potentialLime font-bold text-xs sm:text-sm uppercase tracking-wider text-center transition-colors"
-              >
-                Contribute Starting at $100
-              </a>
-              <a
-                href="https://stripe.com/@project__current"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-4 py-2.5 border border-white/30 text-ground hover:bg-white/10 font-semibold text-xs uppercase tracking-wider text-center transition-colors"
-              >
-                Stripe Profile (@project__current)
-              </a>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-ground/70 safe-wrap">
-            <span>PROJECT :: CURRENT · projectcurrent.org · Santa Clarita, CA</span>
-            <span>California LLC (Non-501(c)(3)) · Contributions Not Tax-Deductible</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </div><!-- /#viewport-frame -->
-
-  <!-- =====================================================================
-       SLIDE-OVER INTRODUCTION DRAWER
-       ===================================================================== -->
-  <div
-    id="intro-drawer"
-    data-open="false"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="drawer-heading"
-    onclick="handleDrawerBackdrop(event)"
-    class="fixed inset-0 z-50 bg-staticInk/65 flex justify-end transition-opacity duration-200"
-  >
-    <div
-      id="intro-drawer-card"
-      class="w-full max-w-md bg-ground text-staticInk h-full border-l border-staticInk p-5 sm:p-6 overflow-y-auto flex flex-col justify-between"
-    >
-      <div>
-        <div class="flex items-start justify-between gap-3 pb-4 border-b border-staticInk/25">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-potentialLime text-staticInk border border-staticInk">
-              AN OPEN CALL / 002
-            </span>
-            <h3 id="drawer-heading" class="mt-2 font-signal text-2xl text-staticInk">
-              OFFER AN INTRODUCTION
-            </h3>
-          </div>
-          <button
-            type="button"
-            onclick="closeDrawer()"
-            aria-label="Close introduction drawer"
-            class="p-2 border border-staticInk bg-white text-staticInk hover:bg-staticInk hover:text-ground cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-
-        <form id="drawer-form" onsubmit="handleDrawerSubmit(event)" class="mt-5 space-y-4">
-          <div>
-            <label for="drawer-target" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1">
-              Target Organization / Pathway
-            </label>
-            <input
-              id="drawer-target"
-              name="target"
-              type="text"
-              required
-              class="w-full border border-staticInk bg-white px-3 py-2 text-sm text-staticInk"
-            />
-          </div>
-
-          <div>
-            <label for="drawer-name" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1">
-              Your Name *
-            </label>
-            <input
-              id="drawer-name"
-              name="name"
-              type="text"
-              required
-              placeholder="Your name"
-              class="w-full border border-staticInk bg-white px-3 py-2 text-sm text-staticInk"
-            />
-          </div>
-
-          <div>
-            <label for="drawer-email" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1">
-              Your Email *
-            </label>
-            <input
-              id="drawer-email"
-              name="email"
-              type="email"
-              required
-              placeholder="you@domain.org"
-              class="w-full border border-staticInk bg-white px-3 py-2 text-sm text-staticInk"
-            />
-          </div>
-
-          <div>
-            <label for="drawer-note" class="block text-xs font-bold uppercase tracking-wider text-staticInk mb-1">
-              Relationship &amp; Introduction Note *
-            </label>
-            <textarea
-              id="drawer-note"
-              name="note"
-              rows="3"
-              required
-              placeholder="How do you know someone there and how can it support the July 2027 pilot?"
-              class="w-full border border-staticInk bg-white px-3 py-2 text-sm text-staticInk"
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full py-3 px-4 border border-staticInk bg-currentCyan text-staticInk hover:bg-staticInk hover:text-currentCyan text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            Send Introduction Note
-          </button>
-
-          <div
-            id="drawer-confirmation"
-            role="status"
-            aria-live="polite"
-            class="hidden border border-staticInk bg-potentialLime/35 p-3 text-xs sm:text-sm text-staticInk safe-wrap"
-          ></div>
-        </form>
-      </div>
-
-      <p class="mt-6 pt-3 border-t border-staticInk/20 text-[11px] text-staticInk/70 safe-wrap">
-        Relationship states reflect current information, not necessarily sponsorship, financial commitment, or endorsement.
+      <p class="pc-disclosure">
+        Relationship states reflect current information, not necessarily sponsorship, financial commitment, or endorsement. Contributions support early pilot readiness for a California LLC without 501(c)(3) status and are not tax-deductible.
       </p>
     </div>
   </div>
-
-  <!-- =====================================================================
-       CLIENT-SIDE LOGIC
-       ===================================================================== -->
-  <script>
-    const BOARD_ORGANIZATIONS = [
-      {
-        id: 'hart-school-district',
-        name: 'Wm. S. Hart School District',
-        state: 'CURRENT',
-        circuitLabel: 'CURRENT / CIRCUIT CLOSED',
-        statusText: 'Commitment confirmed',
-        requiresIntro: false,
-        introLabel: null,
-        summary: 'A solid commitment to participate in the July 2027 youth skilled-work discovery pilot has been established.',
-        nextStep: 'Moving from confirmed commitment into coordinated pilot planning and action.',
-        badgeClasses: 'bg-currentCyan text-staticInk',
-        cardActiveClasses: 'border-2 border-staticInk bg-currentCyan/10',
-      },
-      {
-        id: 'clark-construction',
-        name: 'Clark Construction',
-        state: 'POTENTIAL',
-        circuitLabel: 'POTENTIAL / NEARING CONNECTION',
-        statusText: 'Verbal intent expressed',
-        requiresIntro: false,
-        introLabel: null,
-        summary: 'Direct relationship with verbal intent expressed. No introduction needed—updates coming as this moves from verbal intent toward active engagement.',
-        nextStep: 'Direct dialogue continues; further updates coming as engagement progresses.',
-        badgeClasses: 'bg-potentialLime text-staticInk',
-        cardActiveClasses: 'border-2 border-staticInk bg-potentialLime/20',
-      },
-      {
-        id: 'edward-charles-foundation',
-        name: 'Edward Charles Foundation',
-        state: 'STATIC',
-        circuitLabel: 'STATIC / FISCAL SPONSOR TRACK',
-        statusText: 'Direct dialogue · Open to additional fiscal sponsors',
-        requiresIntro: true,
-        introLabel: 'Suggest Additional Fiscal Sponsor',
-        summary: 'Direct relationship underway regarding fiscal sponsorship—no introduction needed for Edward Charles Foundation itself, while remaining open to working with additional fiscal sponsors.',
-        nextStep: 'Continuing direct dialogue while staying open to additional fiscal sponsor options.',
-        badgeClasses: 'bg-staticInk text-ground',
-        cardActiveClasses: 'border-2 border-staticInk bg-white ring-1 ring-staticInk',
-      },
-      {
-        id: 'carhartt',
-        name: 'Carhartt',
-        state: 'STATIC',
-        circuitLabel: 'STATIC / OPEN CIRCUIT',
-        statusText: 'Introduction sought',
-        requiresIntro: true,
-        introLabel: 'Offer Introduction to Carhartt',
-        summary: 'Truly open circuit where a connection is actively sought. We see meaningful alignment and welcome a warm introduction.',
-        nextStep: 'Connect with a regional, community, or skilled-work representative.',
-        badgeClasses: 'bg-staticInk text-ground',
-        cardActiveClasses: 'border-2 border-staticInk bg-white ring-1 ring-staticInk',
-      },
-      {
-        id: 'lennox',
-        name: 'Lennox',
-        state: 'STATIC',
-        circuitLabel: 'STATIC / OPEN CIRCUIT',
-        statusText: 'Introduction sought',
-        requiresIntro: true,
-        introLabel: 'Offer Introduction to Lennox',
-        summary: 'Truly open circuit where a connection is actively sought. We see meaningful alignment and welcome a warm introduction.',
-        nextStep: 'Connect with someone familiar with regional operations, trades, or community outreach.',
-        badgeClasses: 'bg-staticInk text-ground',
-        cardActiveClasses: 'border-2 border-staticInk bg-white ring-1 ring-staticInk',
-      },
-    ];
-
-    let activeFilter = 'ALL';
-    let selectedOrgId = BOARD_ORGANIZATIONS[0].id;
-
-    function padTwo(n) {
-      return String(Math.max(0, n)).padStart(2, '0');
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function renderCounts() {
-      const total = BOARD_ORGANIZATIONS.length;
-      const staticCount = BOARD_ORGANIZATIONS.filter((o) => o.state === 'STATIC').length;
-      const potentialCount = BOARD_ORGANIZATIONS.filter((o) => o.state === 'POTENTIAL').length;
-      const currentCount = BOARD_ORGANIZATIONS.filter((o) => o.state === 'CURRENT').length;
-
-      document.getElementById('count-all').textContent = padTwo(total);
-      document.getElementById('count-static').textContent = padTwo(staticCount);
-      document.getElementById('count-potential').textContent = padTwo(potentialCount);
-      document.getElementById('count-current').textContent = padTwo(currentCount);
-    }
-
-    function setStateFilter(filterKey) {
-      activeFilter = filterKey;
-
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        const isCurrent = btn.getAttribute('data-filter') === filterKey;
-        btn.className = isCurrent
-          ? 'filter-btn px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-staticInk bg-staticInk text-ground cursor-pointer'
-          : 'filter-btn px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-staticInk bg-white text-staticInk hover:bg-potentialLime/40 cursor-pointer';
-      });
-
-      const visibleOrgs = getFilteredOrganizations();
-      if (visibleOrgs.length > 0 && !visibleOrgs.some((o) => o.id === selectedOrgId)) {
-        selectedOrgId = visibleOrgs[0].id;
-      }
-
-      renderOrganizationCards();
-      renderInspector();
-    }
-
-    function getFilteredOrganizations() {
-      if (activeFilter === 'ALL') return BOARD_ORGANIZATIONS;
-      return BOARD_ORGANIZATIONS.filter((org) => org.state === activeFilter);
-    }
-
-    function renderOrganizationCards() {
-      const container = document.getElementById('org-cards-grid');
-      const items = getFilteredOrganizations();
-      container.innerHTML = '';
-
-      items.forEach((org) => {
-        const isSelected = org.id === selectedOrgId;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.setAttribute('role', 'option');
-        button.setAttribute('aria-selected', String(isSelected));
-        button.onclick = () => {
-          selectedOrgId = org.id;
-          renderOrganizationCards();
-          renderInspector();
-        };
-
-        button.className = [
-          'w-full text-left border p-4 transition-all cursor-pointer',
-          isSelected ? org.cardActiveClasses : 'border-staticInk/35 bg-white hover:border-staticInk',
-        ].join(' ');
-
-        const introTag = org.requiresIntro
-          ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-staticInk bg-ground text-staticInk">${escapeHtml(org.introLabel)}</span>`
-          : `<span class="text-[10px] font-semibold uppercase tracking-wider text-staticInk/60">Direct channel · No intro needed</span>`;
-
-        button.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 border border-staticInk ${org.badgeClasses}">
-              ${escapeHtml(org.circuitLabel)}
-            </span>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-staticInk/80">
-              ${escapeHtml(org.statusText)}
-            </span>
-          </div>
-          <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 class="font-signal text-xl sm:text-2xl text-staticInk leading-tight safe-wrap">${escapeHtml(org.name)}</h3>
-            <div class="shrink-0">${introTag}</div>
-          </div>
-          <p class="mt-2 text-xs sm:text-sm text-staticInk/80 leading-relaxed safe-wrap">${escapeHtml(org.summary)}</p>
-        `;
-
-        container.appendChild(button);
-      });
-    }
-
-    function buildCircuitSvg(stateKey) {
-      if (stateKey === 'CURRENT') {
-        return `
-          <line x1="16" y1="24" x2="324" y2="24" stroke="#00A6DE" stroke-width="3" />
-          <circle cx="16" cy="24" r="6" fill="#00A6DE" stroke="#0E0E0E" stroke-width="1.5" />
-          <circle cx="170" cy="24" r="7" fill="#00A6DE" stroke="#0E0E0E" stroke-width="1.5" class="current-pulse" />
-          <circle cx="324" cy="24" r="6" fill="#00A6DE" stroke="#0E0E0E" stroke-width="1.5" />
-          <text x="170" y="43" text-anchor="middle" fill="#0E0E0E" font-size="9" font-weight="700" font-family="Archivo, sans-serif">
-            CIRCUIT CLOSED — COMMITMENT CONFIRMED
-          </text>
-        `;
-      }
-
-      if (stateKey === 'POTENTIAL') {
-        return `
-          <line x1="16" y1="24" x2="145" y2="24" stroke="#0E0E0E" stroke-width="2.5" />
-          <circle cx="16" cy="24" r="6" fill="#C9F227" stroke="#0E0E0E" stroke-width="1.5" />
-          <circle cx="150" cy="24" r="4" fill="#C9F227" stroke="#0E0E0E" stroke-width="1.5" />
-          <line x1="153" y1="22" x2="195" y2="17" stroke="#0E0E0E" stroke-width="2.5" class="current-pulse" />
-          <circle cx="202" cy="24" r="4" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" />
-          <line x1="206" y1="24" x2="324" y2="24" stroke="#0E0E0E" stroke-width="1.5" stroke-dasharray="4 4" />
-          <circle cx="324" cy="24" r="6" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" />
-          <text x="170" y="43" text-anchor="middle" fill="#0E0E0E" font-size="9" font-weight="700" font-family="Archivo, sans-serif">
-            NEARING CONNECTION — VERBAL INTENT EXPRESSED
-          </text>
-        `;
-      }
-
-      return `
-        <line x1="16" y1="24" x2="145" y2="24" stroke="#0E0E0E" stroke-width="1.5" stroke-dasharray="4 4" />
-        <circle cx="16" cy="24" r="6" fill="#0E0E0E" />
-        <circle cx="150" cy="24" r="4" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" />
-        <line x1="153" y1="22" x2="190" y2="10" stroke="#0E0E0E" stroke-width="2" />
-        <circle cx="202" cy="24" r="4" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" />
-        <line x1="206" y1="24" x2="324" y2="24" stroke="#0E0E0E" stroke-width="1.5" stroke-dasharray="4 4" />
-        <circle cx="324" cy="24" r="6" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" />
-        <text x="170" y="43" text-anchor="middle" fill="#0E0E0E" font-size="9" font-weight="700" font-family="Archivo, sans-serif">
-          OPEN CIRCUIT — CONNECTION SOUGHT
-        </text>
-      `;
-    }
-
-    function renderInspector() {
-      const org = BOARD_ORGANIZATIONS.find((o) => o.id === selectedOrgId) || BOARD_ORGANIZATIONS[0];
-
-      const pill = document.getElementById('inspector-state-pill');
-      pill.className = `text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 border border-staticInk ${org.badgeClasses}`;
-      pill.textContent = org.circuitLabel;
-
-      document.getElementById('inspector-title').textContent = org.name;
-      document.getElementById('inspector-substate').textContent = org.statusText;
-      document.getElementById('inspector-svg').innerHTML = buildCircuitSvg(org.state);
-      document.getElementById('inspector-summary').textContent = org.summary;
-      document.getElementById('inspector-next').textContent = org.nextStep;
-
-      const actionArea = document.getElementById('inspector-action-area');
-      if (org.requiresIntro) {
-        const prefillTarget =
-          org.id === 'edward-charles-foundation'
-            ? 'Additional Fiscal Sponsor Option'
-            : `${org.name} (${org.state} — Connection Sought)`;
-
-        actionArea.innerHTML = `
-          <button
-            type="button"
-            onclick="openDrawerWithTarget('${escapeHtml(prefillTarget)}')"
-            class="w-full py-2.5 px-4 border border-staticInk bg-staticInk text-ground hover:bg-currentCyan hover:text-staticInk text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            ${escapeHtml(org.introLabel)}
-          </button>
-        `;
-      } else {
-        actionArea.innerHTML = `
-          <div class="border border-staticInk/25 bg-ground px-3.5 py-2.5 text-xs font-medium text-staticInk/80">
-            No introduction requested for this relationship. Updates will be shared as pilot coordination advances.
-          </div>
-        `;
-      }
-    }
-
-    function toggleUnfeaturedField() {
-      const select = document.getElementById('open-call-target');
-      const wrapper = document.getElementById('unfeatured-org-wrapper');
-      const input = document.getElementById('unfeatured-org-name');
-
-      const isUnfeatured = select.value === 'UNFEATURED';
-      wrapper.style.display = isUnfeatured ? 'block' : 'none';
-      input.required = isUnfeatured;
-    }
-
-    function handleOpenCallSubmit(event) {
-      event.preventDefault();
-      const form = event.target;
-      const data = new FormData(form);
-      const targetVal = data.get('target');
-      const unfeaturedName = (data.get('unfeaturedOrg') || '').toString().trim();
-      const senderName = (data.get('senderName') || '').toString().trim();
-
-      const orgLabel = targetVal === 'UNFEATURED' ? unfeaturedName : targetVal;
-      const statusBox = document.getElementById('open-call-status');
-      statusBox.classList.remove('hidden');
-      statusBox.innerHTML = `
-        <strong>Introduction recorded for ${escapeHtml(orgLabel)}.</strong>
-        Thank you, ${escapeHtml(senderName)}. Your connection note is queued for PROJECT :: CURRENT's July 2027
-        Santa Clarita pilot outreach.
-      `;
-
-      form.reset();
-      toggleUnfeaturedField();
-    }
-
-    function openDrawerWithTarget(targetName) {
-      const drawer = document.getElementById('intro-drawer');
-      document.getElementById('drawer-target').value = targetName;
-      const conf = document.getElementById('drawer-confirmation');
-      conf.classList.add('hidden');
-      conf.textContent = '';
-
-      drawer.dataset.open = 'true';
-      document.body.style.overflowY = 'hidden';
-    }
-
-    function closeDrawer() {
-      const drawer = document.getElementById('intro-drawer');
-      drawer.dataset.open = 'false';
-      document.body.style.overflowY = '';
-    }
-
-    function handleDrawerBackdrop(event) {
-      if (event.target && event.target.id === 'intro-drawer') {
-        closeDrawer();
-      }
-    }
-
-    function handleDrawerSubmit(event) {
-      event.preventDefault();
-      const form = event.target;
-      const data = new FormData(form);
-      const target = (data.get('target') || '').toString().trim();
-      const name = (data.get('name') || '').toString().trim();
-
-      const conf = document.getElementById('drawer-confirmation');
-      conf.classList.remove('hidden');
-      conf.innerHTML = `
-        <strong>Note logged for ${escapeHtml(target)}.</strong>
-        Thank you, ${escapeHtml(name)}—we appreciate your help building real connections for PROJECT :: CURRENT.
-      `;
-
-      form.reset();
-      document.getElementById('drawer-target').value = target;
-    }
-
-    function setViewportLock(mode) {
-      const frame = document.getElementById('viewport-frame');
-      const mobileBtn = document.getElementById('btn-lock-mobile');
-      const fluidBtn = document.getElementById('btn-lock-fluid');
-      const isMobile = mode === 'mobile';
-
-      frame.classList.toggle('is-mobile-locked', isMobile);
-      mobileBtn.setAttribute('aria-pressed', String(isMobile));
-      fluidBtn.setAttribute('aria-pressed', String(!isMobile));
-
-      mobileBtn.className = isMobile
-        ? 'px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border border-potentialLime bg-potentialLime text-staticInk transition-colors cursor-pointer'
-        : 'px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border border-white/25 bg-white/5 text-ground hover:bg-white/15 transition-colors cursor-pointer';
-
-      fluidBtn.className = !isMobile
-        ? 'px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border border-currentCyan bg-currentCyan text-staticInk transition-colors cursor-pointer'
-        : 'px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border border-white/25 bg-white/5 text-ground hover:bg-white/15 transition-colors cursor-pointer';
-
-      updateTelemetry();
-    }
-
-    function toggleBrandInspector() {
-      const drawer = document.getElementById('brand-system-drawer');
-      const btn = document.getElementById('btn-toggle-inspector');
-      const willOpen = drawer.classList.contains('hidden');
-
-      drawer.classList.toggle('hidden', !willOpen);
-      btn.setAttribute('aria-expanded', String(willOpen));
-      updateTelemetry();
-    }
-
-    function updateTelemetry() {
-      const frame = document.getElementById('viewport-frame');
-      const isLocked = frame && frame.classList.contains('is-mobile-locked');
-      const widthEl = document.getElementById('telemetry-width');
-      const overflowEl = document.getElementById('telemetry-overflow');
-
-      const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
-      if (widthEl) widthEl.textContent = isLocked ? 'Locked 390px' : `${window.innerWidth}px Fluid`;
-      if (overflowEl) overflowEl.textContent = `${overflowPx}px`;
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDrawer();
-    });
-
-    window.addEventListener('resize', updateTelemetry);
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCounts();
-      renderOrganizationCards();
-      renderInspector();
-      toggleUnfeaturedField();
-      updateTelemetry();
-    });
-  </script>
-</body>
-</html>
+</section>
